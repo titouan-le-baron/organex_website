@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Échecs · Chaque coup expliqué, chaque erreur décortiquée</title>
+  <meta name="description" content="Coach Échecs est ton prof d'échecs de poche : joue contre 12 niveaux d'ordinateur, comprends chaque coup grâce à Stockfish et à un coach IA qui se souvient de toute la partie.">
+  <meta name="theme-color" content="#1cb0f6">
+  <link rel="canonical" href="https://organex.fr/chess-coach/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coach Échecs · Chaque coup expliqué">
+  <meta property="og:description" content="Ton prof d'échecs de poche : chaque coup expliqué, chaque erreur décortiquée.">
+  <meta property="og:url" content="https://organex.fr/chess-coach/">
+  <meta property="og:image" content="https://organex.fr/assets/chess/icon.webp">
+  <link rel="icon" href="../assets/chess/icon-180.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/chess/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/chess.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="./" aria-label="Coach Échecs, haut de page">
+        <img src="../assets/chess/icon.webp" alt="" width="34" height="34">
+        <span>Coach Échecs</span>
+      </a>
+      <a class="nav__back" href="../" title="Toutes les apps d'Organex Lab">← Lab</a>
+      <div class="nav__links">
+        <a href="#demo">Démo</a>
+        <a href="#niveaux">Niveaux</a>
+        <a href="#coach">Coach IA</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="b3d b3d--sm nav__cta" href="#bientot">Bientôt</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="tag reveal"><b>Nouveau</b> Bientôt sur iPhone et Android</span>
+        <h1 class="display reveal" style="--d:.06s">Comprends enfin <em>pourquoi</em> ton coup est raté.</h1>
+        <p class="hero__lead reveal" style="--d:.12s">Coach Échecs ne se contente pas de dire qu'un coup est mauvais : il t'explique pourquoi, comme un vrai prof. Joue, comprends chaque coup, et progresse vraiment.</p>
+        <div class="hero__actions reveal" style="--d:.18s">
+          <a class="b3d b3d--white" href="#demo">▶ Voir la démo</a>
+          <a class="b3d" href="#bientot">Être prévenu</a>
+        </div>
+        <div class="hero__meta reveal" style="--d:.24s"><span>Gratuit</span><span>Sans compte</span><span>Stockfish 19</span><span>Français · English</span></div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="say"><small>Coach Échecs</small>Prêt pour une partie ? Je t'explique chaque coup !</div>
+        <svg class="mascot-big" viewBox="0 0 120 140">
+          <ellipse cx="60" cy="134" rx="40" ry="5" fill="rgba(0,60,100,.25)"/>
+          <path d="M18 130 Q18 110 36 106 L84 106 Q102 110 102 130 Z" fill="#4BAA02"/>
+          <path d="M18 124 Q18 106 36 102 L84 102 Q102 106 102 124 Z" fill="#58CC02"/>
+          <path d="M42 102 Q44 82 50 74 L70 74 Q76 82 78 102 Z" fill="#58CC02"/>
+          <ellipse cx="60" cy="76" rx="22" ry="7" fill="#4BAA02"/>
+          <circle cx="60" cy="44" r="32" fill="#58CC02"/>
+          <ellipse cx="47" cy="26" rx="10" ry="6" fill="#89E219" opacity=".7"/>
+          <g class="eye"><ellipse cx="47" cy="44" rx="11" ry="12" fill="#fff"/><circle cx="49" cy="46" r="6" fill="#3C3C3C"/><circle cx="51" cy="44" r="2" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="73" cy="44" rx="11" ry="12" fill="#fff"/><circle cx="75" cy="46" r="6" fill="#3C3C3C"/><circle cx="77" cy="44" r="2" fill="#fff"/></g>
+          <ellipse cx="36" cy="60" rx="6" ry="4" fill="#FF86D0" opacity=".55"/>
+          <ellipse cx="84" cy="60" rx="6" ry="4" fill="#FF86D0" opacity=".55"/>
+          <path d="M49 59 Q60 71 71 59 Z" fill="#3C3C3C" stroke="#3C3C3C" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="cls-chip cls-chip--1"><i style="background:#1baca6">!!</i>Brillant</span>
+        <span class="cls-chip cls-chip--2"><i style="background:#81b64c">★</i>Meilleur coup</span>
+        <span class="cls-chip cls-chip--3"><i style="background:#ca3431">??</i>Gaffe</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Démo</span>
+          <h2 class="display reveal" style="--d:.06s">Joue. Le coach t'explique.</h2>
+          <p class="reveal" style="--d:.12s">Chaque coup est analysé par Stockfish à pleine puissance, puis expliqué avec des faits vérifiés sur l'échiquier. Regarde ce qui se passe quand on tombe dans un piège classique.</p>
+        </div>
+
+        <div class="demo reveal" data-demo>
+          <div class="board-wrap">
+            <div class="board" role="img" aria-label="Échiquier de démonstration : 1. e4 e5 2. Fc4 Cc6 3. Dh5 Cf6, une gaffe qui permet le mat en f7"></div>
+            <div class="overlay" style="position:absolute;inset:14px;pointer-events:none"></div>
+          </div>
+          <div class="panel" aria-live="polite">
+            <div class="panel__head"></div>
+            <div class="panel__body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classes -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Classification</span>
+          <h2 class="display reveal" style="--d:.06s">Neuf verdicts, zéro mystère.</h2>
+          <p class="reveal" style="--d:.12s">Chaque coup reçoit une note, et ta précision est calculée avec la formule de Lichess.</p>
+        </div>
+        <div class="classes reveal">
+          <span class="cls" style="--c:#1baca6"><i>!!</i>Brillant</span>
+          <span class="cls" style="--c:#5c8bb0"><i>!</i>Seul bon coup</span>
+          <span class="cls" style="--c:#81b64c"><i>★</i>Meilleur</span>
+          <span class="cls" style="--c:#81b64c"><i>👍</i>Excellent</span>
+          <span class="cls" style="--c:#95b776"><i>✓</i>Bon</span>
+          <span class="cls" style="--c:#f7c631"><i>?!</i>Imprécision</span>
+          <span class="cls" style="--c:#e58f2a"><i>?</i>Erreur</span>
+          <span class="cls" style="--c:#ee6b55"><i>✗</i>Occasion manquée</span>
+          <span class="cls" style="--c:#ca3431"><i>??</i>Gaffe</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Levels -->
+    <section class="section" id="niveaux" style="padding-top:0">
+      <div class="container">
+        <div class="levels reveal" data-levels>
+          <div>
+            <span class="kicker">12 adversaires</span>
+            <h2 class="display">Du poussin au robot.</h2>
+            <p class="sub">De 400 Elo, le grand débutant qui laisse ses pièces en prise, jusqu'à Stockfish à pleine puissance. Les petits niveaux jouent comme de vrais humains : ils se trompent, parfois beaucoup.</p>
+          </div>
+          <div class="lvl">
+            <div class="lvl__face" aria-hidden="true"></div>
+            <span class="lvl__elo"></span>
+            <div class="lvl__name"></div>
+            <p class="lvl__desc"></p>
+            <label class="sr-only" for="lvl-range">Niveau de l'adversaire</label>
+            <input id="lvl-range" class="range" type="range" min="0" max="11" step="1" value="2">
+            <div class="ticks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature rows -->
+    <section class="section" style="padding-top:0">
+      <div class="container rows">
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#ddf4ff"><div class="shot shot--crop"><img src="../assets/chess/screen-02.webp" alt="Partie contre l'ordinateur niveau Amateur, avec l'analyse du dernier coup" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker">En direct</span>
+            <h3>Chaque coup analysé pendant la partie.</h3>
+            <p>Un second Stockfish tourne en parallèle et note chacun de tes coups, avec une explication en français : pièce laissée en prise, fourchette, clouage, mat raté, roi exposé…</p>
+            <ul><li>Mode Entraînement : indices et reprise de coup</li><li>Glisser-déposer, prémouvement et promotion</li><li>« Revoir ma pire erreur » en fin de partie</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#d7ffb8"><div class="shot shot--crop"><img src="../assets/chess/screen-04.webp" alt="Flèche verte du meilleur coup et flèche rouge de la réfutation sur l'échiquier" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker" style="color:var(--green-d)">Sur l'échiquier</span>
+            <h3>Le meilleur coup, en flèches.</h3>
+            <p>Une flèche verte montre le meilleur coup, une flèche rouge la réfutation de l'adversaire. Tu vois tout de suite ce qu'il fallait jouer, et pourquoi ton coup ne marchait pas.</p>
+            <ul><li>Meilleur coup et variante complète</li><li>Évaluation et barre d'avantage</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#fff4cc"><div class="shot shot--crop"><img src="../assets/chess/screen-05.webp" alt="Mode analyse avec les trois meilleures lignes de Stockfish" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker" style="color:var(--yellow-d)">Mode analyse</span>
+            <h3>Stockfish, rien que pour toi.</h3>
+            <p>Joue les coups des Blancs et des Noirs librement, avec les variantes. Stockfish analyse en continu et affiche les trois meilleures lignes. Et le coach reste là pour chaque coup.</p>
+            <ul><li>Trois meilleures lignes en continu</li><li>Éditeur de position</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#ffdfe0"><div class="shot"><img src="../assets/chess/screen-06.webp" alt="Écran Analyser : importer une position par appareil photo, galerie ou éditeur" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker" style="color:var(--red-d)">Import</span>
+            <h3>Une position en une capture.</h3>
+            <p>Une capture d'écran d'une partie en ligne ? La position est reconnue directement sur ton téléphone, gratuitement. Tu peux aussi photographier un vrai échiquier, puis vérifier la position avant de l'analyser.</p>
+            <ul><li>Captures d'écran lues hors ligne</li><li>Photo d'un vrai échiquier (avec Claude ou OpenAI)</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coach -->
+    <section class="section" id="coach" style="padding-top:0">
+      <div class="container">
+        <div class="coach reveal">
+          <div>
+            <span class="kicker">Coach IA</span>
+            <h2 class="display">Un coach qui se souvient de toute la partie.</h2>
+            <p class="sub">Pose tes questions sur n'importe quel coup. Le coach connaît ta partie, tes erreurs répétées et ce qu'il t'a déjà expliqué. Il ne s'appuie que sur les faits fournis par le moteur.</p>
+            <div class="engines">
+              <div class="engine"><span class="engine__n">1</span><span><strong>L'IA de ton téléphone <em>Gratuit · hors ligne</em></strong><small>Apple Intelligence ou Gemini Nano</small></span></div>
+              <div class="engine"><span class="engine__n">2</span><span><strong>Un modèle téléchargé <em>Gratuit · hors ligne</em></strong><small>Qwen3 1.7B, exécuté sur l'appareil</small></span></div>
+              <div class="engine"><span class="engine__n">3</span><span><strong>Claude ou OpenAI <em class="key">En ligne</em></strong><small>Le plus précis, avec ta propre clé API</small></span></div>
+            </div>
+          </div>
+          <div class="convo" aria-hidden="true">
+            <div class="msg msg--me">Pourquoi Fc4 était une imprécision ?</div>
+            <div class="convo__who">
+              <div id="coach-mascot"></div>
+              <div class="msg msg--coach"><b>Coach</b>Comme au coup 9, tu as laissé ta dame sans défense : après Fc4, le cavalier e5 attaque à la fois ta dame et ton fou. Avant de bouger une pièce, vérifie ce qu'elle protégeait.</div>
+            </div>
+            <div class="msg msg--me">Et qu'est-ce que je dois travailler ?</div>
+            <div class="convo__who">
+              <div></div>
+              <div class="msg msg--coach"><b>Bilan de fin de partie</b>Tes ouvertures sont solides. Ton erreur principale : les pièces non défendues. Trois fois dans cette partie !</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modes -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Deux façons de jouer</span>
+          <h2 class="display reveal" style="--d:.06s">Apprendre ou se tester.</h2>
+        </div>
+        <div class="modes">
+          <article class="mode mode--train reveal"><div class="mode__ico" aria-hidden="true">🎓</div><h3>Entraînement</h3><p>Analyse de chaque coup, coach IA, indices et reprise de coup. Idéal pour comprendre tes erreurs au moment où tu les fais.</p></article>
+          <article class="mode reveal" style="--d:.08s"><div class="mode__ico" aria-hidden="true">🏆</div><h3>Partie réelle</h3><p>Aucune aide pendant la partie, comme en tournoi. Toute l'analyse arrive à la fin, avec ta précision et tes moments décisifs.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top:0">
+      <div class="container" style="max-width:880px">
+        <div class="section-head center">
+          <span class="kicker reveal">FAQ</span>
+          <h2 class="display reveal" style="--d:.06s">Questions fréquentes</h2>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>Coach Échecs est-il gratuit ?</summary>
+            <p>Oui. L'app est gratuite grâce à la publicité. Le coach IA de ton téléphone et le modèle téléchargeable sont gratuits aussi. Seuls Claude et OpenAI, si tu choisis de les utiliser, passent par ta propre clé API et sont facturés par ces services.</p>
+          </details>
+          <details>
+            <summary>Faut-il créer un compte ?</summary>
+            <p>Non. Pas de compte, pas d'inscription. Tes parties, ton analyse et tes réglages restent sur ton téléphone.</p>
+          </details>
+          <details>
+            <summary>Est-ce que ça marche hors ligne ?</summary>
+            <p>Oui : Stockfish tourne sur ton téléphone, et le coach peut utiliser l'IA de l'appareil (Apple Intelligence, Gemini Nano) ou un modèle téléchargé, sans connexion. Claude et OpenAI demandent internet.</p>
+          </details>
+          <details>
+            <summary>À quel niveau s'adresse l'app ?</summary>
+            <p>Du grand débutant qui découvre les règles au joueur qui veut passer le cap des 1 500 Elo, et au-delà. Les explications s'adaptent à ton niveau.</p>
+          </details>
+          <details>
+            <summary>Quand sort l'app ?</summary>
+            <p>Très bientôt sur l'App Store et Google Play. Laisse-nous un e-mail ci-dessous pour être prévenu de la sortie.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="bientot" style="padding-top:0">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta__mascot" id="cta-mascot" aria-hidden="true"></div>
+          <h2 class="display">Prêt à progresser ?</h2>
+          <p>Coach Échecs arrive bientôt sur iPhone et Android. Écris-nous et on te prévient le jour de la sortie.</p>
+          <div class="cta__actions">
+            <a class="b3d b3d--white" href="mailto:contact.organex3@gmail.com?subject=Coach%20%C3%89checs%20%3A%20pr%C3%A9venez-moi%20%C3%A0%20la%20sortie">Me prévenir de la sortie</a>
+          </div>
+          <div class="cta__actions" style="margin-top:22px">
+            <span class="soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.46 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.63-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></svg><span><small>Bientôt sur</small><strong>l'App Store</strong></span></span>
+            <span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M1.34.92c-.07.17-.11.36-.11.57v21.02c0 .22.04.42.12.6l11.16-11.09z"/><path fill="#ffce00" d="M22.02 13.3l-3.92 2.22-3.52-3.5 3.55-3.52 3.89 2.2a1.49 1.49 0 0 1 0 2.6z"/><path fill="#00f076" d="M13.54 10.99l3.26-3.24L3.45.2a1.47 1.47 0 0 0-.95-.18z"/><path fill="#f83c4b" d="M13.54 13.06l-11 10.93c.3.04.61-.02.91-.18l13.32-7.54z"/></svg><span><small>Bientôt sur</small><strong>Google Play</strong></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="nav__brand" href="./"><img src="../assets/chess/icon.webp" alt="" width="34" height="34"><span>Coach Échecs</span></a>
+          <p class="footer__tag">Ton prof d'échecs de poche.</p>
+          <p class="legal-note">Moteur Stockfish (GPLv3). Pièces « cburnett » de Colin M.L. Burnett (GPLv2+).</p>
+        </div>
+        <div>
+          <h4>Coach Échecs</h4>
+          <ul>
+            <li><a href="#demo">Démo</a></li>
+            <li><a href="#niveaux">Niveaux</a></li>
+            <li><a href="#coach">Coach IA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Organex Lab</h4>
+          <ul>
+            <li><a href="../">Toutes les apps</a></li>
+            <li><a href="../organex/">Organex</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="mailto:contact.organex3@gmail.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Organex Lab</span>
+        <span>Fait en France ♟</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/site.js" defer></script>
+  <script src="../js/chess-demo.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.CoachMascot) return;
+      var a = document.getElementById("coach-mascot"); if (a) a.innerHTML = window.CoachMascot("neutral");
+      var b = document.getElementById("cta-mascot"); if (b) b.innerHTML = window.CoachMascot("proud");
+    });
+  </script>
+</body>
+</html>
