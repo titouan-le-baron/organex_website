@@ -116,6 +116,13 @@
     window.addEventListener("resize", update);
   }
 
+  /* Remember the language the visitor picks */
+  document.querySelectorAll("[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("lang", a.getAttribute("data-lang")); } catch (e) {}
+    });
+  });
+
   /* Current year */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

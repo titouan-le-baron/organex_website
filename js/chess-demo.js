@@ -18,11 +18,41 @@
   }
   window.CoachMascot = mascot;
 
+  var EN = (document.documentElement.lang || "").slice(0, 2) === "en";
   var CLS = {
-    best: { label: "Meilleur coup", sym: "★", color: "#81b64c" },
+    best: { label: EN ? "Best move" : "Meilleur coup", sym: "★", color: "#81b64c" },
     excellent: { label: "Excellent", sym: "👍", color: "#81b64c" },
-    blunder: { label: "Gaffe", sym: "??", color: "#ca3431" },
-    mate: { label: "Échec et mat", sym: "#", color: "#ca3431" }
+    blunder: { label: EN ? "Blunder" : "Gaffe", sym: "??", color: "#ca3431" },
+    mate: { label: EN ? "Checkmate" : "Échec et mat", sym: "#", color: "#ca3431" }
+  };
+  var T = EN ? {
+    coach: "Chess Coach", greeting: "Ready for a game? I'll explain every move!", intro: "You play Black against the computer.",
+    yourTurn: "Your move…", thinking: "Stockfish is analyzing your move…", fix: "Replay with g6", mate: "Show what happens", restart: "↺ Start over",
+    mateSay: "Checkmate. Shall we go over it together?", mateText: "<p>The queen, backed by the bishop on c4, takes f7: your king has no square left. This is the \u201cScholar's Mate\u201d, a classic trap worth knowing.</p>",
+    fixSay: "Well spotted, that's it!", fixText: "<p>g6 chases the queen away and stops the mate threat on f7. The position stays balanced (+0.3).</p>",
+    moves: [
+      { san: "1. e4" },
+      { san: "e5", say: "Nice move!", text: "<p>You claim your share of the centre and open lines for your queen and bishop.</p>" },
+      { san: "2. Bc4" },
+      { san: "Nc6", say: "Good development.", text: "<p>Your knight heads for the centre and protects the pawn on e5.</p>" },
+      { san: "3. Qh5" },
+      { san: "Nf6??", pct: "7%", say: "Ouch… look at f7.", text: "<p><strong>Nf6 lowers your winning chances by 53%</strong> (evaluation +0.3 → −M1).</p><ul><li>This move lets your opponent mate in 1: 4. Qxf7#.</li><li>You had to play g6, which stops the mate threat.</li></ul><div class=\"remember\"><b>💡 Remember</b>Before you move, check your opponent's checks, captures and threats.</div>" }
+    ],
+    mateSan: "4. Qxf7#", mateCard: "Qxf7#"
+  } : {
+    coach: "Coach Échecs", greeting: "Prêt pour une partie ? Je t'explique chaque coup !", intro: "Tu joues les Noirs contre l'ordinateur.",
+    yourTurn: "À toi de jouer…", thinking: "Stockfish analyse ton coup…", fix: "Rejouer avec g6", mate: "Voir la suite", restart: "↺ Recommencer",
+    mateSay: "Échec et mat. On revoit ça ensemble ?", mateText: "<p>La dame, soutenue par le fou c4, prend f7 : ton roi n'a plus de case. C'est le « coup du berger », un piège classique à connaître.</p>",
+    fixSay: "Bien vu, c'est ça !", fixText: "<p>g6 chasse la dame et pare la menace de mat sur f7. La position reste équilibrée (+0,3).</p>",
+    moves: [
+      { san: "1. e4" },
+      { san: "e5", say: "Bien joué !", text: "<p>Tu prends ta part du centre et tu ouvres le chemin à ta dame et à ton fou.</p>" },
+      { san: "2. Fc4" },
+      { san: "Cc6", say: "Tu développes bien.", text: "<p>Ton cavalier sort vers le centre et protège le pion e5.</p>" },
+      { san: "3. Dh5" },
+      { san: "Cf6??", pct: "7 %", say: "Aïe… regarde f7.", text: "<p><strong>Cf6 fait baisser tes chances de gain de 53 %</strong> (évaluation +0,3 → −M1).</p><ul><li>Ce coup permet à l'adversaire de mater en 1 : 4. Dxf7#.</li><li>Il fallait jouer g6, qui pare la menace de mat.</li></ul><div class=\"remember\"><b>💡 À retenir</b>Avant de jouer, passe en revue les échecs, captures et menaces de l'adversaire (méthode « ECM »).</div>" }
+    ],
+    mateSan: "4. Dxf7#", mateCard: "Dxf7#"
   };
 
   var root = document.querySelector("[data-demo]");
@@ -122,7 +152,7 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("on"); }); });
     }
     function setHead(mood, text) {
-      head.innerHTML = mascot(mood) + '<div><b>Coach Échecs</b><span>' + text + "</span></div>";
+      head.innerHTML = mascot(mood) + "<div><b>" + T.coach + "</b><span>" + text + "</span></div>";
     }
     function movesHtml() {
       return '<div class="moves">' + history.map(function (h, i) {
@@ -134,16 +164,16 @@
       var c = CLS[cls];
       return '<div class="acard" style="--cc:' + c.color + '"><div class="acard__top"><i>' + c.sym + "</i><strong>" + c.label + "</strong>" + (pct ? "<small>" + pct + "</small>" : "") + "</div>" + html + "</div>";
     }
-    var thinking = '<div class="thinking"><i></i><i></i><i></i> Stockfish analyse ton coup…</div>';
+    var thinking = '<div class="thinking"><i></i><i></i><i></i> ' + T.thinking + "</div>";
 
+    var M = T.moves;
     var script = [
-      { from: "e2", to: "e4", san: "1. e4", wait: 1000 },
-      { from: "e7", to: "e5", san: "e5", me: true, cls: "best", mood: "happy", say: "Bien joué !", text: "<p>Tu prends ta part du centre et tu ouvres le chemin à ta dame et à ton fou.</p>", wait: 2400 },
-      { from: "f1", to: "c4", san: "2. Fc4", wait: 1000 },
-      { from: "b8", to: "c6", san: "Cc6", me: true, cls: "excellent", mood: "happy", say: "Tu développes bien.", text: "<p>Ton cavalier sort vers le centre et protège le pion e5.</p>", wait: 2400 },
-      { from: "d1", to: "h5", san: "3. Dh5", wait: 1200 },
-      { from: "g8", to: "f6", san: "Cf6??", me: true, cls: "blunder", pct: "7 %", mood: "worried", say: "Aïe… regarde f7.",
-        text: "<p><strong>Cf6 fait baisser tes chances de gain de 53 %</strong> (évaluation +0,3 → −M1).</p><ul><li>Ce coup permet à l'adversaire de mater en 1 : 4. Dxf7#.</li><li>Il fallait jouer g6, qui pare la menace de mat.</li></ul><div class=\"remember\"><b>💡 À retenir</b>Avant de jouer, passe en revue les échecs, captures et menaces de l'adversaire (méthode « ECM »).</div>",
+      { from: "e2", to: "e4", san: M[0].san, wait: 1000 },
+      { from: "e7", to: "e5", san: M[1].san, me: true, cls: "best", mood: "happy", say: M[1].say, text: M[1].text, wait: 2400 },
+      { from: "f1", to: "c4", san: M[2].san, wait: 1000 },
+      { from: "b8", to: "c6", san: M[3].san, me: true, cls: "excellent", mood: "happy", say: M[3].say, text: M[3].text, wait: 2400 },
+      { from: "d1", to: "h5", san: M[4].san, wait: 1200 },
+      { from: "g8", to: "f6", san: M[5].san, me: true, cls: "blunder", pct: M[5].pct, mood: "worried", say: M[5].say, text: M[5].text,
         arrows: [["h5", "f7", "#ff4b4b"], ["g7", "g6", "#58cc02"]], choice: true }
     ];
 
@@ -154,7 +184,7 @@
       move(s.from, s.to);
       history.push({ san: s.san, me: !!s.me });
       if (!s.cls) {
-        setHead("neutral", "À toi de jouer…");
+        setHead("neutral", T.yourTurn);
         render();
         later(function () { run(i + 1); }, s.wait);
         return;
@@ -165,14 +195,14 @@
         setHead(s.mood, s.say);
         (s.arrows || []).forEach(function (a) { arrow(a[0], a[1], a[2]); });
         var actions = s.choice
-          ? '<div class="panel__actions"><button class="b3d b3d--sm" data-act="fix">Rejouer avec g6</button><button class="b3d b3d--sm b3d--ghost" data-act="mate">Voir la suite</button></div>'
+          ? '<div class="panel__actions"><button class="b3d b3d--sm" data-act="fix">' + T.fix + '</button><button class="b3d b3d--sm b3d--ghost" data-act="mate">' + T.mate + "</button></div>"
           : "";
         render(card(s.cls, s.san.replace(/[?!]+$/, ""), s.pct, s.text) + actions);
         if (!s.choice) later(function () { run(i + 1); }, s.wait);
       }, 750);
     }
 
-    function restartBtn() { return '<div class="panel__actions"><button class="b3d b3d--sm b3d--blue" data-act="restart">↺ Recommencer</button></div>'; }
+    function restartBtn() { return '<div class="panel__actions"><button class="b3d b3d--sm b3d--blue" data-act="restart">' + T.restart + "</button></div>"; }
 
     body.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-act]");
@@ -183,11 +213,11 @@
       if (act === "mate") {
         clearArrows();
         move("h5", "f7");
-        history.push({ san: "4. Dxf7#" });
+        history.push({ san: T.mateSan });
         badge("f7", "mate");
         wrap.classList.remove("mate"); void wrap.offsetWidth; wrap.classList.add("mate");
-        setHead("worried", "Échec et mat. On revoit ça ensemble ?");
-        render(card("mate", "Dxf7#", "", "<p>La dame, soutenue par le fou c4, prend f7 : ton roi n'a plus de case. C'est le « coup du berger », un piège classique à connaître.</p>") + restartBtn());
+        setHead("worried", T.mateSay);
+        render(card("mate", T.mateCard, "", T.mateText) + restartBtn());
       }
       if (act === "fix") {
         clearArrows();
@@ -199,8 +229,8 @@
           render(thinking);
           later(function () {
             badge("g6", "best");
-            setHead("proud", "Bien vu, c'est ça !");
-            render(card("best", "g6", "", "<p>g6 chasse la dame et pare la menace de mat sur f7. La position reste équilibrée (+0,3).</p>") + restartBtn());
+            setHead("proud", T.fixSay);
+            render(card("best", "g6", "", T.fixText) + restartBtn());
           }, 650);
         }, 550);
       }
@@ -211,14 +241,14 @@
       overlay.innerHTML = "";
       history = [];
       setup(); highlight();
-      setHead("happy", "Prêt pour une partie ? Je t'explique chaque coup !");
-      render('<p style="color:var(--fg-muted)">Tu joues les Noirs contre l\'ordinateur.</p>');
+      setHead("happy", T.greeting);
+      render('<p style="color:var(--fg-muted)">' + T.intro + "</p>");
       later(function () { run(0); }, 900);
     }
 
     setup();
-    setHead("happy", "Prêt pour une partie ? Je t'explique chaque coup !");
-    render('<p style="color:var(--fg-muted)">Tu joues les Noirs contre l\'ordinateur.</p>');
+    setHead("happy", T.greeting);
+    render('<p style="color:var(--fg-muted)">' + T.intro + "</p>");
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
         if (es[0].isIntersecting) { io.disconnect(); start(); }
@@ -228,7 +258,20 @@
   }
 
   /* Levels picker */
-  var LEVELS = [
+  var LEVELS = EN ? [
+    [400, "🐣", "Newcomer", "Knows the rules, often leaves pieces hanging."],
+    [700, "🐥", "Beginner", "Sees simple captures, misses tactics."],
+    [1000, "🙂", "Casual", "Plays sensible moves but blunders."],
+    [1200, "😎", "Club", "Solid on short tactics."],
+    [1400, "🧐", "Strong club", "Good openings, a few inaccuracies."],
+    [1600, "🦊", "Advanced", "Punishes most mistakes."],
+    [1800, "🦉", "Strong", "Calculates accurately, coherent plans."],
+    [2000, "🐺", "Expert", "Candidate master level."],
+    [2200, "🦁", "Master", "National master level."],
+    [2500, "🐉", "Grandmaster", "Very few mistakes."],
+    [2800, "👑", "Champion", "Level of the best human players."],
+    [3190, "🤖", "Stockfish", "Full engine strength."]
+  ] : [
     [400, "🐣", "Découverte", "Connaît les règles, laisse souvent des pièces en prise."],
     [700, "🐥", "Débutant", "Voit les captures simples, rate les tactiques."],
     [1000, "🙂", "Amateur", "Joue des coups logiques mais commet des gaffes."],

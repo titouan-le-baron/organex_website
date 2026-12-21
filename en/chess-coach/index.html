@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Coach · Every move explained, every mistake broken down</title>
+  <meta name="description" content="Chess Coach is your pocket chess tutor: play 12 computer levels, understand every move with Stockfish and an AI coach that remembers the whole game.">
+  <meta name="theme-color" content="#1cb0f6">
+  <link rel="canonical" href="https://organex.fr/en/chess-coach/">
+  <link rel="alternate" hreflang="fr" href="https://organex.fr/chess-coach/">
+  <link rel="alternate" hreflang="en" href="https://organex.fr/en/chess-coach/">
+  <link rel="alternate" hreflang="x-default" href="https://organex.fr/chess-coach/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chess Coach · Every move explained">
+  <meta property="og:description" content="Your pocket chess tutor: every move explained, every mistake broken down.">
+  <meta property="og:url" content="https://organex.fr/en/chess-coach/">
+  <meta property="og:image" content="https://organex.fr/assets/chess/icon.webp">
+  <link rel="icon" href="../../assets/chess/icon-180.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/chess/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/chess.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a class="nav__brand" href="./" aria-label="Chess Coach, top of page">
+        <img src="../../assets/chess/icon.webp" alt="" width="34" height="34">
+        <span>Chess Coach</span>
+      </a>
+      <a class="nav__back" href="../" title="All Organex Lab apps">← Lab</a>
+      <div class="nav__links">
+        <a href="#demo">Demo</a>
+        <a href="#levels">Levels</a>
+        <a href="#coach">AI coach</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="lang" href="../../chess-coach/" hreflang="fr" lang="fr" data-lang="fr" title="Version française">FR</a>
+      <a class="b3d b3d--sm nav__cta" href="#soon">Soon</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="tag reveal"><b>New</b> Coming soon to iPhone and Android</span>
+        <h1 class="display reveal" style="--d:.06s">Finally understand <em>why</em> your move went wrong.</h1>
+        <p class="hero__lead reveal" style="--d:.12s">Chess Coach doesn't just tell you a move was bad: it explains why, like a real teacher. Play, understand every move, and actually get better.</p>
+        <div class="hero__actions reveal" style="--d:.18s">
+          <a class="b3d b3d--white" href="#demo">▶ Watch the demo</a>
+          <a class="b3d" href="#soon">Get notified</a>
+        </div>
+        <div class="hero__meta reveal" style="--d:.24s"><span>Free</span><span>No account</span><span>Stockfish 19</span><span>English · Français</span></div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="say"><small>Chess Coach</small>Ready for a game? I'll explain every move!</div>
+        <svg class="mascot-big" viewBox="0 0 120 140">
+          <ellipse cx="60" cy="134" rx="40" ry="5" fill="rgba(0,60,100,.25)"/>
+          <path d="M18 130 Q18 110 36 106 L84 106 Q102 110 102 130 Z" fill="#4BAA02"/>
+          <path d="M18 124 Q18 106 36 102 L84 102 Q102 106 102 124 Z" fill="#58CC02"/>
+          <path d="M42 102 Q44 82 50 74 L70 74 Q76 82 78 102 Z" fill="#58CC02"/>
+          <ellipse cx="60" cy="76" rx="22" ry="7" fill="#4BAA02"/>
+          <circle cx="60" cy="44" r="32" fill="#58CC02"/>
+          <ellipse cx="47" cy="26" rx="10" ry="6" fill="#89E219" opacity=".7"/>
+          <g class="eye"><ellipse cx="47" cy="44" rx="11" ry="12" fill="#fff"/><circle cx="49" cy="46" r="6" fill="#3C3C3C"/><circle cx="51" cy="44" r="2" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="73" cy="44" rx="11" ry="12" fill="#fff"/><circle cx="75" cy="46" r="6" fill="#3C3C3C"/><circle cx="77" cy="44" r="2" fill="#fff"/></g>
+          <ellipse cx="36" cy="60" rx="6" ry="4" fill="#FF86D0" opacity=".55"/>
+          <ellipse cx="84" cy="60" rx="6" ry="4" fill="#FF86D0" opacity=".55"/>
+          <path d="M49 59 Q60 71 71 59 Z" fill="#3C3C3C" stroke="#3C3C3C" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="cls-chip cls-chip--1"><i style="background:#1baca6">!!</i>Brilliant</span>
+        <span class="cls-chip cls-chip--2"><i style="background:#81b64c">★</i>Best move</span>
+        <span class="cls-chip cls-chip--3"><i style="background:#ca3431">??</i>Blunder</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Demo</span>
+          <h2 class="display reveal" style="--d:.06s">You play. The coach explains.</h2>
+          <p class="reveal" style="--d:.12s">Every move is analyzed by Stockfish at full strength, then explained with facts checked on the board. Watch what happens when you fall for a classic trap.</p>
+        </div>
+
+        <div class="demo reveal" data-demo>
+          <div class="board-wrap">
+            <div class="board" role="img" aria-label="Demo board: 1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6, a blunder that allows mate on f7"></div>
+            <div class="overlay" style="position:absolute;inset:14px;pointer-events:none"></div>
+          </div>
+          <div class="panel" aria-live="polite">
+            <div class="panel__head"></div>
+            <div class="panel__body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classes -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Classification</span>
+          <h2 class="display reveal" style="--d:.06s">Nine verdicts, zero mystery.</h2>
+          <p class="reveal" style="--d:.12s">Every move gets a rating, and your accuracy is computed with the Lichess formula.</p>
+        </div>
+        <div class="classes reveal">
+          <span class="cls" style="--c:#1baca6"><i>!!</i>Brilliant</span>
+          <span class="cls" style="--c:#5c8bb0"><i>!</i>Only move</span>
+          <span class="cls" style="--c:#81b64c"><i>★</i>Best</span>
+          <span class="cls" style="--c:#81b64c"><i>👍</i>Excellent</span>
+          <span class="cls" style="--c:#95b776"><i>✓</i>Good</span>
+          <span class="cls" style="--c:#f7c631"><i>?!</i>Inaccuracy</span>
+          <span class="cls" style="--c:#e58f2a"><i>?</i>Mistake</span>
+          <span class="cls" style="--c:#ee6b55"><i>✗</i>Miss</span>
+          <span class="cls" style="--c:#ca3431"><i>??</i>Blunder</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Levels -->
+    <section class="section" id="levels" style="padding-top:0">
+      <div class="container">
+        <div class="levels reveal" data-levels>
+          <div>
+            <span class="kicker">12 opponents</span>
+            <h2 class="display">From chick to robot.</h2>
+            <p class="sub">From 400 Elo, the total beginner who leaves pieces hanging, up to Stockfish at full strength. The lower levels play like real humans: they make mistakes, sometimes big ones.</p>
+          </div>
+          <div class="lvl">
+            <div class="lvl__face" aria-hidden="true"></div>
+            <span class="lvl__elo"></span>
+            <div class="lvl__name"></div>
+            <p class="lvl__desc"></p>
+            <label class="sr-only" for="lvl-range">Opponent level</label>
+            <input id="lvl-range" class="range" type="range" min="0" max="11" step="1" value="2">
+            <div class="ticks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature rows -->
+    <section class="section" style="padding-top:0">
+      <div class="container rows">
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#ddf4ff"><div class="shot shot--crop"><img src="../../assets/chess/en/screen-02.webp" alt="Game against the Casual computer level, with the analysis of the last move" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker">Live</span>
+            <h3>Every move analyzed during the game.</h3>
+            <p>A second Stockfish runs in parallel and rates each of your moves, with a plain-language explanation: hanging piece, fork, pin, missed mate, exposed king…</p>
+            <ul><li>Training mode: hints and takebacks</li><li>Drag and drop, premoves and promotion</li><li>"Review my worst mistake" at the end of the game</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#d7ffb8"><div class="shot shot--crop"><img src="../../assets/chess/en/screen-04.webp" alt="Green arrow for the best move and red arrow for the refutation on the board" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker" style="color:var(--green-d)">On the board</span>
+            <h3>The best move, drawn as arrows.</h3>
+            <p>A green arrow shows the best move, a red arrow your opponent's refutation. You see right away what you should have played, and why your move didn't work.</p>
+            <ul><li>Best move and full line</li><li>Evaluation and advantage bar</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#fff4cc"><div class="shot shot--crop"><img src="../../assets/chess/en/screen-05.webp" alt="Analysis mode with Stockfish's top three lines" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker" style="color:var(--yellow-d)">Analysis mode</span>
+            <h3>Stockfish, all to yourself.</h3>
+            <p>Play moves for White and Black freely, with variations. Stockfish analyzes continuously and shows the top three lines. And the coach is still there for every move.</p>
+            <ul><li>Top three lines, live</li><li>Position editor</li></ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row__media reveal" style="--bgc:#ffdfe0"><div class="shot"><img src="../../assets/chess/en/screen-06.webp" alt="Analyze screen: import a position from the camera, the gallery or the editor" loading="lazy"></div></div>
+          <div class="reveal" style="--d:.08s">
+            <span class="kicker" style="color:var(--red-d)">Import</span>
+            <h3>A position from a picture.</h3>
+            <p>Got a screenshot of an online game? The position is recognized right on your phone, for free. You can also take a photo of a real board, then check the position before analyzing it.</p>
+            <ul><li>Screenshots read offline</li><li>Photo of a real board (with Claude or OpenAI)</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coach -->
+    <section class="section" id="coach" style="padding-top:0">
+      <div class="container">
+        <div class="coach reveal">
+          <div>
+            <span class="kicker">AI coach</span>
+            <h2 class="display">A coach that remembers the whole game.</h2>
+            <p class="sub">Ask about any move. The coach knows your game, your recurring mistakes and what it has already explained. It only relies on facts provided by the engine.</p>
+            <div class="engines">
+              <div class="engine"><span class="engine__n">1</span><span><strong>Your phone's AI <em>Free · offline</em></strong><small>Apple Intelligence or Gemini Nano</small></span></div>
+              <div class="engine"><span class="engine__n">2</span><span><strong>A downloaded model <em>Free · offline</em></strong><small>Qwen3 1.7B, running on the device</small></span></div>
+              <div class="engine"><span class="engine__n">3</span><span><strong>Claude or OpenAI <em class="key">Online</em></strong><small>The most accurate, with your own API key</small></span></div>
+            </div>
+          </div>
+          <div class="convo" aria-hidden="true">
+            <div class="msg msg--me">Why was Bc4 an inaccuracy?</div>
+            <div class="convo__who">
+              <div id="coach-mascot"></div>
+              <div class="msg msg--coach"><b>Coach</b>Like on move 9, you left your queen undefended: after Bc4, the knight on e5 attacks both your queen and your bishop. Before moving a piece, check what it was protecting.</div>
+            </div>
+            <div class="msg msg--me">So what should I work on?</div>
+            <div class="convo__who">
+              <div></div>
+              <div class="msg msg--coach"><b>End-of-game review</b>Your openings are solid. Your main mistake: undefended pieces. Three times in this game!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modes -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker reveal">Two ways to play</span>
+          <h2 class="display reveal" style="--d:.06s">Learn, or test yourself.</h2>
+        </div>
+        <div class="modes">
+          <article class="mode mode--train reveal"><div class="mode__ico" aria-hidden="true">🎓</div><h3>Training</h3><p>Every move analyzed, AI coach, hints and takebacks. Perfect for understanding your mistakes the moment you make them.</p></article>
+          <article class="mode reveal" style="--d:.08s"><div class="mode__ico" aria-hidden="true">🏆</div><h3>Real game</h3><p>No help during the game, just like a tournament. The full analysis comes at the end, with your accuracy and the key moments.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top:0">
+      <div class="container" style="max-width:880px">
+        <div class="section-head center">
+          <span class="kicker reveal">FAQ</span>
+          <h2 class="display reveal" style="--d:.06s">Frequently asked questions</h2>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>Is Chess Coach free?</summary>
+            <p>Yes. The app is free thanks to ads. Your phone's AI coach and the downloadable model are free too. Only Claude and OpenAI, if you choose to use them, go through your own API key and are billed by those services.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. No account, no sign-up. Your games, analysis and settings stay on your phone.</p>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <p>Yes: Stockfish runs on your phone, and the coach can use your device's AI (Apple Intelligence, Gemini Nano) or a downloaded model, with no connection. Claude and OpenAI need the internet.</p>
+          </details>
+          <details>
+            <summary>What level is the app for?</summary>
+            <p>From the total beginner learning the rules to players trying to break 1500 Elo, and beyond. The explanations adapt to your level.</p>
+          </details>
+          <details>
+            <summary>When is the app coming out?</summary>
+            <p>Very soon on the App Store and Google Play. Send us an email below to be notified on release day.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="soon" style="padding-top:0">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta__mascot" id="cta-mascot" aria-hidden="true"></div>
+          <h2 class="display">Ready to improve?</h2>
+          <p>Chess Coach is coming soon to iPhone and Android. Email us and we'll let you know on release day.</p>
+          <div class="cta__actions">
+            <a class="b3d b3d--white" href="mailto:contact.organex3@gmail.com?subject=Chess%20Coach%3A%20notify%20me%20at%20launch">Notify me at launch</a>
+          </div>
+          <div class="cta__actions" style="margin-top:22px">
+            <span class="soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.46 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.63-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.45 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7"/></svg><span><small>Coming soon on the</small><strong>App Store</strong></span></span>
+            <span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M1.34.92c-.07.17-.11.36-.11.57v21.02c0 .22.04.42.12.6l11.16-11.09z"/><path fill="#ffce00" d="M22.02 13.3l-3.92 2.22-3.52-3.5 3.55-3.52 3.89 2.2a1.49 1.49 0 0 1 0 2.6z"/><path fill="#00f076" d="M13.54 10.99l3.26-3.24L3.45.2a1.47 1.47 0 0 0-.95-.18z"/><path fill="#f83c4b" d="M13.54 13.06l-11 10.93c.3.04.61-.02.91-.18l13.32-7.54z"/></svg><span><small>Coming soon on</small><strong>Google Play</strong></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="nav__brand" href="./"><img src="../../assets/chess/icon.webp" alt="" width="34" height="34"><span>Chess Coach</span></a>
+          <p class="footer__tag">Your pocket chess tutor.</p>
+          <p class="legal-note">Stockfish engine (GPLv3). "cburnett" pieces by Colin M.L. Burnett (GPLv2+).</p>
+        </div>
+        <div>
+          <h4>Chess Coach</h4>
+          <ul>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#levels">Levels</a></li>
+            <li><a href="#coach">AI coach</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Organex Lab</h4>
+          <ul>
+            <li><a href="../">All apps</a></li>
+            <li><a href="../organex/">Organex</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="../../privacy-policy.html#chess-coach">Privacy policy</a></li>
+            <li><a href="mailto:contact.organex3@gmail.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Organex Lab</span>
+        <span>Made in France ♟</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  <script src="../../js/chess-demo.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.CoachMascot) return;
+      var a = document.getElementById("coach-mascot"); if (a) a.innerHTML = window.CoachMascot("neutral");
+      var b = document.getElementById("cta-mascot"); if (b) b.innerHTML = window.CoachMascot("proud");
+    });
+  </script>
+</body>
+</html>
