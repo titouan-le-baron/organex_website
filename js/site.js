@@ -1,4 +1,4 @@
-/* Organex Lab — shared interactions (no dependencies) */
+/* AppShape Lab — shared interactions (no dependencies) */
 (function () {
   "use strict";
   var doc = document.documentElement;

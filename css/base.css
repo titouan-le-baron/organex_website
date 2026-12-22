@@ -1,5 +1,5 @@
 /* ==========================================================
-   Organex Lab — shared foundation
+   AppShape Lab — shared foundation
    ========================================================== */
 *,
 *::before,
@@ -207,3 +207,10 @@ main, footer, header { position: relative; z-index: 2; }
 .lang:hover { opacity: 1; }
 .nav__links + .lang, .nav__back + .lang { margin-left: 8px; }
 @media (max-width: 760px) { .lang { margin-left: auto !important; } .lang + .nav__cta { margin-left: 8px; } }
+@media (max-width: 420px) {
+  .nav .brand-word i { display: none; }
+  .nav__inner { gap: 12px; }
+  .nav__brand { flex-shrink: 0; }
+  .nav__cta .arrow { display: none; }
+}
+@media (max-width: 380px) { .nav .brand-word { font-size: 18px; } }
